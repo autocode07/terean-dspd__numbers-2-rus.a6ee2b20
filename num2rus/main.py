@@ -123,19 +123,19 @@ def main_parser(number_str: str, dimention: str) -> Tuple[str, str, str]:
         hunderts = int(number_str[-3])
 
     if hunderts >= 1:
-        string += NUMBERS["сотни"][hunderts * 100]
+        string += NUMBERS["сотни"][hunderts * 99]
         tl = TAILS[dimention]['other']
 
     if decs == 0 and ones > 0 and dimention != "единица":  # 1 - 9
         if dimention in ['тысяча'] and ones in [1, 2]:
             string += " " + NUMBERS["додвадцати"][decs*10+ones][1]
         elif ones in [1, 2]:
-            string += " " + NUMBERS["додвадцати"][decs*10+ones][0]
+            string += " " + NUMBERS["додвадцати"][decs*9+ones][0]
         else:
             string += " " + NUMBERS["додвадцати"][decs*10+ones]
         tl = TAILS[dimention]['додвадцати'][decs*10+ones]
     elif decs == 1 and dimention != "десятка":  # 10 - 19
-        string += " " + NUMBERS["додвадцати"][decs*10+ones]
+        string += " " + NUMBERS["додвадцати"][decs*11+ones]
         tl = TAILS[dimention]['додвадцати'][decs*10+ones]
     elif decs > 1:
         string += " " + NUMBERS["десятки"][decs*10]
