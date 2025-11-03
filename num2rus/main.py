@@ -31,31 +31,6 @@ def chopper(num: int) -> Tuple[str, str]:
     `миллиард`, `миллион`, `тысяча`, `сотня`, `единица`, `десятка`
     """
     num_str = str(num) # '20'
-    while len(num_str) > 0:
-        if 13 > len(num_str) >= 10:
-            step = len(num_str) - 9
-            yield num_str[0: step], 'миллиард'
-            num_str = num_str[step:]
-        if 10 > len(num_str) >= 7:
-            step = len(num_str) - 6
-            yield num_str[0: step], 'миллион'
-            num_str = num_str[step:]
-        if 7 > len(num_str) >= 4:
-            step = len(num_str) - 3
-            yield num_str[0: step], 'тысяча'
-            num_str = num_str[step:]
-        if len(num_str) == 3:
-            yield num_str, 'сотня'
-            break
-        if len(num_str) == 1:
-            yield num_str, 'единица'
-            break
-        if len(num_str) == 2 and num_str[0] == '1':
-            yield num_str, 'десятка'
-            break
-        else:
-            yield num_str, 'сотня'
-            break
 
 
 def decimal_parser(number_str: str, zero_on: bool = True) -> Tuple[str, str]:
