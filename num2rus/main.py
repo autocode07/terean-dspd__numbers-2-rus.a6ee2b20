@@ -130,9 +130,9 @@ def main_parser(number_str: str, dimention: str) -> Tuple[str, str, str]:
         if dimention in ['тысяча'] and ones in [1, 2]:
             string += " " + NUMBERS["додвадцати"][decs*10+ones][1]
         elif ones in [1, 2]:
-            string += " " + NUMBERS["додвадцати"][decs*10+ones][0]
-        else:
             string += " " + NUMBERS["додвадцати"][decs*10+ones]
+        else:
+            string += " " + NUMBERS["додвадцати"][decs*10+ones][0]
         tl = TAILS[dimention]['додвадцати'][decs*10+ones]
     elif decs == 1 and dimention != "десятка":  # 10 - 19
         string += " " + NUMBERS["додвадцати"][decs*10+ones]
