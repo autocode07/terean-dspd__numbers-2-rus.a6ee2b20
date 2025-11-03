@@ -106,47 +106,40 @@ def main_parser(number_str: str, dimention: str) -> Tuple[str, str, str]:
     ones = int(number_str[-1])
     hunderts = 0
     decs = 0
-    length = len(number_str)
-    if dimention == "единица":
-        if number_int in [1, 2]:
-            string = NUMBERS["додвадцати"][ones][0]
-        else:
-            string = NUMBERS["додвадцати"][ones]
-
-    if dimention == "десятка":
-        string = NUMBERS["додвадцати"][number_int]
-
-    if length >= 2:
+    
+    if len(number_str) >= 2:
         decs = int(number_str[-2])
-
-    if length == 3:
+    if len(number_str) >= 3:
         hunderts = int(number_str[-3])
-
-    if hunderts >= 1:
-        string += NUMBERS["сотни"][hunderts * 100]
-        tl = TAILS[dimention]['other']
-
-    if decs == 0 and ones > 0 and dimention != "единица":  # 1 - 9
-        if dimention in ['тысяча'] and ones in [1, 2]:
-            string += " " + NUMBERS["додвадцати"][decs*10+ones][1]
-        elif ones in [1, 2]:
-            string += " " + NUMBERS["додвадцати"][decs*10+ones][0]
-        else:
-            string += " " + NUMBERS["додвадцати"][decs*10+ones]
-        tl = TAILS[dimention]['додвадцати'][decs*10+ones]
-    elif decs == 1 and dimention != "десятка":  # 10 - 19
-        string += " " + NUMBERS["додвадцати"][decs*10+ones]
-        tl = TAILS[dimention]['додвадцати'][decs*10+ones]
-    elif decs > 1:
-        string += " " + NUMBERS["десятки"][decs*10]
-        tl = TAILS[dimention]['other']
-        if ones in [1, 2]:
-            string += " " + NUMBERS["додвадцати"][ones][0]
-        elif ones > 2:
-            string += " " + NUMBERS["додвадцати"][ones]
-            tl = TAILS[dimention]['додвадцати'][ones]
-    rubs = get_rubles(dimention, number_int, ones, decs, hunderts)
-    return string, tl, rubs
+    
+    # Handle hundreds
+    if hunderts > 0:
+        string += NUMBERS["сотни"][hunderts] + " "
+    
+    # Handle tens and ones
+    if len(number_str) >= 2 and number_str[-2:][0] == '1' and int(number_str[-2:]) >= 10:
+        # Numbers 10-19
+        string += NUMBERS["додвадцати"][int(number_str[-2:])]
+    else:
+        # Tens
+        if decs > 1:
+            string += NUMBERS["десятки"][decs * 10] + " "
+        # Ones
+        if ones > 0:
+            if dimention == 'тысяча' and ones in [1, 2]:
+                string += NUMBERS["додвадцати"][ones][1]  # feminine form for thousands
+            else:
+                string += NUMBERS["додвадцати"][ones]
+    
+    # Set dimension tail
+    if dimention in ['миллиард', 'миллион', 'тысяча']:
+        tl = TAILS[dimention][ones if decs != 1 else 0]
+    
+    # Set rubles ending for main number (only for base units)
+    if dimention in ['сотня', 'единица', 'десятка']:
+        rubs = get_rubles(dimention, number_int, ones, decs, hunderts)
+    
+    return string.strip(), tl, rubs
 
 
 def converter(number: float, zero_on: bool = True) -> str:
