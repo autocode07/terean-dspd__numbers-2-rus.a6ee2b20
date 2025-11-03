@@ -150,11 +150,6 @@ def main_parser(number_str: str, dimention: str) -> Tuple[str, str, str]:
 
 
 def converter(number: float, zero_on: bool = True) -> str:
-    if not isinstance(number, float):
-        try:
-            number = float(number)
-        except ValueError:
-            return None
     decimal: Decimal = Decimal(str(number))
     integet_part: int = int(decimal)
     dec_str = "{0:.2f}".format(decimal - integet_part)
