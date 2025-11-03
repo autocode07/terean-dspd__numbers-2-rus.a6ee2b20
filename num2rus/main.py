@@ -8,20 +8,26 @@ from . converter import NUMBERS, TAILS, KOPS, RUBS
 
 
 def get_rubles(dimention, value, ones, decs, hunderts):
-
-    rubs = ""
-    if dimention in ["сотня", "единица", "десятка"]:
-        if value in [1, 2, 3, 4]:
-            rubs = RUBS[value]
-        elif decs == 1:
-            rubs = RUBS[0]
-        elif (hunderts > 0) and ones not in [1, 2, 3, 4]:
-            rubs = RUBS[0]
-        elif (hunderts > 0) and ones in [1, 2, 3, 4]:
-            rubs = RUBS[ones]
-        else:
-            rubs = RUBS[ones]
-    return rubs
+    """TODO: Implement this function"""
+    if dimention != 'единица':
+        return ""
+    
+    number_int = int(value)
+    
+    if number_int == 1:
+        return RUBS[1]  # "рубль"
+    elif 2 <= number_int <= 4:
+        return RUBS[2]  # "рубля"  
+    elif 5 <= number_int <= 20:
+        return RUBS[0]  # "рублей"
+    elif decs == 1:  # 10-19 in any position
+        return RUBS[0]  # "рублей"
+    elif ones in [2, 3, 4]:
+        return RUBS[2]  # "рубля"
+    elif ones == 1:
+        return RUBS[1]  # "рубль"
+    else:
+        return RUBS[0]  # "рублей"
 
 
 def chopper(num: int) -> Tuple[str, str]:
