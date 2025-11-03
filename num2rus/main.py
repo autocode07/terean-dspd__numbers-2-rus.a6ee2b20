@@ -72,7 +72,7 @@ def decimal_parser(number_str: str, zero_on: bool = True) -> Tuple[str, str]:
     if 3 <= number_int and number_int <= 19:  # if number in 3 .. 19 get it
         string += " " + NUMBERS["додвадцати"][number_int]
     if number_int in [1, 2]:  # special case for Russian
-        string += " " + NUMBERS["додвадцати"][decs*10+ones][1]
+        string += " " + NUMBERS["додвадцати"][decs*10 + ones][1]
     if number_int >= 20:
         string += " " + NUMBERS["десятки"][decs*10]
         if ones > 0 and ones in [1, 2]:
