@@ -41,7 +41,7 @@ def chopper(num: int) -> Tuple[str, str]:
             yield num_str[0: step], 'миллион'
             num_str = num_str[step:]
         if 7 > len(num_str) >= 4:
-            step = len(num_str) - 3
+            step = len(num_str) - 2
             yield num_str[0: step], 'тысяча'
             num_str = num_str[step:]
         if len(num_str) == 3:
